@@ -1,0 +1,447 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+header {
+    width: 100%;
+    background-color: #162447;
+    color: #ffffff;
+    padding: 16px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.logo-area img {
+    height: 44px;
+    width: 44px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #1f4068;
+    color: #ffffff;
+}
+
+main {
+    width: 100%;
+    padding: 32px 45px;
+    min-height: 78vh;
+}
+
+h2 {
+    font-size: 1.85rem;
+    color: #162447;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #475569;
+    margin-bottom: 24px;
+    font-size: 1rem;
+}
+
+.hero {
+    width: 100%;
+    background: linear-gradient(135deg, #162447, #1f4068);
+    color: #ffffff;
+    padding: 60px 45px;
+    border-radius: 12px;
+    margin-bottom: 34px;
+    box-shadow: 0 6px 18px rgba(22, 36, 71, 0.18);
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+    line-height: 1.25;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    max-width: 850px;
+    margin-bottom: 26px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #1f4068;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s, transform 0.15s;
+}
+
+.btn:hover {
+    background-color: #162447;
+    transform: translateY(-1px);
+}
+
+.btn-light {
+    background-color: #ffffff;
+    color: #162447;
+}
+
+.btn-light:hover {
+    background-color: #e2e8f0;
+}
+
+.card-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 26px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    border-top: 4px solid #1f4068;
+}
+
+.card h3 {
+    color: #162447;
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.card p {
+    color: #475569;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+.card-urgent {
+    border-top-color: #dc2626;
+    background-color: #fffafa;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.badge-easy { background-color: #dcfce7; color: #166534; }
+.badge-medium { background-color: #fef3c7; color: #92400e; }
+.badge-hard { background-color: #fee2e2; color: #991b1b; }
+
+.countdown-number {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #162447;
+    margin-top: 8px;
+}
+
+.card-urgent .countdown-number {
+    color: #dc2626;
+}
+
+.controls-box {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controls-box input {
+    padding: 8px 12px;
+    width: 85px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.section-heading {
+    margin-top: 32px;
+    margin-bottom: 14px;
+    color: #162447;
+    font-size: 1.35rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+th, td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #162447;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
+
+.calender-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 16px 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 16px;
+}
+
+.calender-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.cal-day-header {
+    background-color: #162447;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 6px;
+    font-weight: 600;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.cal-cell {
+    background-color: #ffffff;
+    min-height: 105px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cal-cell:hover {
+    border-color: #1f4068;
+    background-color: #f1f5f9;
+}
+
+.cal-empty {
+    background-color: #eef2f6;
+    cursor: default;
+}
+
+.cal-empty:hover {
+    border-color: #e2e8f0;
+    background-color: #eef2f6;
+}
+
+.cal-today {
+    border: 2px solid #1f4068;
+}
+
+.cal-selected {
+    outline: 2px solid #2563eb;
+    background-color: #eff6ff;
+}
+
+.cal-exam {
+    background-color: #fee2e2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+}
+
+.cal-exam-tag {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.cal-note-tag {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: #dbeafe;
+    color: #1e40af;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.day-details-box {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    margin-top: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #1f4068;
+}
+
+.day-details-box h3 {
+    color: #162447;
+    margin-bottom: 12px;
+}
+
+.day-note-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.day-note-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.day-notes-list {
+    list-style: none;
+    margin-top: 14px;
+}
+
+.day-notes-list li {
+    background-color: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-remove {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.empty-box {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+footer {
+    width: 100%;
+    background-color: #162447;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 18px;
+    margin-top: 50px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    header, main {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 35px 22px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .cal-cell {
+        min-height: 70px;
+        font-size: 0.8rem;
+    }
+}
