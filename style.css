@@ -1,0 +1,602 @@
+
+/* =========================================================
+   style.css for all pages
+   ========================================================= */
+
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600&display=swap");
+
+:root {
+    /* Shared website colour palette */
+
+    --teal-dark: #1a4446;
+    --teal-deep: #123234;
+    --cherry: #b5185f;
+    --yellow: #feffe0;
+    --lime: #d0e86e;
+    --cyan: #35c1c2;
+}
+
+/* Keep the same for all pages (header, nav, footer) */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Body styling */
+
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: var(--teal-dark);
+    color: var(--yellow);
+    line-height: 1.6;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 44px;
+    color: var(--lime);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+/* Links */
+
+a {
+    color: var(--cyan);
+}
+
+/* Header */
+
+header {
+    background-color: var(--teal-deep);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+
+.logo {
+    margin: 0;
+    font-size: 34px;
+    color: var(--lime);
+}
+
+/* Navigation links */
+
+nav a {
+    color: var(--yellow);
+    text-decoration: none;
+    padding: 6px 14px;
+    margin-left: 6px;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navigation hover */
+
+nav a:hover {
+    background-color: var(--cyan);
+    color: var(--teal-deep);
+}
+
+/* Active navigation link */
+
+nav a.active {
+    background-color: var(--lime);
+    color: var(--teal-deep);
+    font-weight: 600;
+}
+
+/* Main content */
+
+main {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--cherry);
+    color: var(--yellow);
+    text-align: center;
+    padding: 18px;
+    margin-top: 50px;
+}
+
+/* =================================
+   STUDYWISE - PAGE SPECIFIC STYLING
+   ================================= */
+
+/* Welcome section */
+
+.hero {
+    background-color: var(--teal-deep);
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: var(--lime);
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--yellow);
+}
+
+/* Buttons */
+
+button {
+    background-color: var(--cherry);
+    color: var(--yellow);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: var(--cyan);
+    color: var(--teal-deep);
+}
+
+/* Feature section */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 30px 0;
+}
+
+/* Individual cards */
+
+.card {
+    background-color: var(--yellow);
+    color: var(--teal-deep);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    color: var(--teal-deep);
+    font-size: 24px;
+}
+
+/* Page headings */
+
+.page-title {
+    text-align: center;
+    color: var(--lime);
+    margin-top: 30px;
+}
+
+/* Study form */
+
+.study-form {
+    background-color: var(--yellow);
+    color: var(--teal-deep);
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.study-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.study-form input,
+.study-form select,
+.study-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.study-form input:focus,
+.study-form select:focus,
+.study-form textarea:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+}
+
+.study-form button {
+    width: 100%;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .features {
+        grid-template-columns: 1fr;
+        padding: 15px 0;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+}
+
+/* ==========================================
+   STUDYWISE - SHARED DESIGN IMPROVEMENTS
+   ========================================== */
+
+/* Consistent text and image styling */
+
+p {
+    margin-top: 10px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Consistent section spacing */
+
+section {
+    margin-bottom: 30px;
+}
+
+/* Consistent card styling */
+
+.card,
+.study-form {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Consistent buttons */
+
+button {
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* Consistent links */
+
+a {
+    transition: color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+/* Consistent form elements */
+
+input,
+select,
+textarea {
+    font-family: "Poppins", Arial, sans-serif;
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--cyan);
+}
+
+/* Consistent tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-wrap: break-word;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--cyan);
+}
+
+/* Consistent content containers */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Tablet responsive design */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav a {
+        margin-left: 0;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 35px 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .features {
+        padding: 10px 0;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .study-form {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+}
+
+/* ==========================================
+   REUSABLE COMPONENTS FOR ALL STUDYWISE PAGES
+   ========================================== */
+
+/* Content sections */
+
+.content-section {
+    background-color: var(--teal-deep);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+}
+
+/* Information boxes */
+
+.info-box {
+    background-color: var(--yellow);
+    color: var(--teal-deep);
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 5px solid var(--cyan);
+    border-radius: 8px;
+}
+
+/* Lists */
+
+ul, ol {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* FAQ sections */
+
+.faq-item {
+    background-color: var(--yellow);
+    color: var(--teal-deep);
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Resource links */
+
+.resource-link {
+    display: inline-block;
+    color: var(--teal-deep);
+    background-color: var(--cyan);
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.resource-link:hover {
+    background-color: var(--lime);
+}
+
+/* General page content */
+
+.page-content {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Consistent images */
+
+.content-image {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ==========================================
+   ALVEERA - About, How It Works, Tips, Resources
+   ========================================== */
+
+.hidden {
+    display: none;
+}
+
+.hint {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Numbered steps (How It Works) */
+.steps li {
+    background-color: var(--yellow);
+    color: var(--teal-deep);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    list-style-position: inside;
+}
+
+/* FAQ accordion */
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background-color: transparent;
+    color: var(--teal-deep);
+    font-size: 16px;
+    padding: 0;
+}
+
+.faq-question:hover {
+    background-color: transparent;
+    color: var(--cherry);
+    transform: none;
+}
+
+.faq-question::after {
+    content: "+";
+    float: right;
+    font-size: 22px;
+}
+
+.faq-question[aria-expanded="true"]::after {
+    content: "\2212";
+}
+
+.faq-answer {
+    margin: 12px 0 0;
+}
+
+/* Study tips filter buttons */
+.tip-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn.active {
+    background-color: var(--lime);
+    color: var(--teal-deep);
+}
+
+/* Row of links at the bottom of Alveera's pages */
+.page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Shared responsive improvements */
+nav a {
+    display: inline-block;
+}
+
+@media (max-width: 480px) {
+    .page-links {
+        flex-direction: column;
+    }
+
+    .resource-link {
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+}
