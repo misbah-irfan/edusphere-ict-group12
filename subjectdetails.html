@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Details | EduSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1 class="logo">EduSphere</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="progress.html">Progress</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+   
+    <main>
+        <h2>Subject Details</h2>
+
+       
+        <div id="subjectInfo"></div>
+
+       
+        <div id="topicSection">
+            <h3 class="section-title">Topics</h3>
+
+            
+            <form id="topicForm" class="topic-form" novalidate>
+                <input type="text" id="topicName" placeholder="e.g. Derivatives">
+                <button type="submit" class="btn">Add Topic</button>
+            </form>
+            <span class="error" id="topicError"></span>
+
+            
+            <ul id="topicList" class="topic-list"></ul>
+
+            <a href="mysubjects.html" class="btn btn-back">Back to My Subjects</a>
+        </div>
+    </main>
+
+    
+    <footer>
+        <p>&copy; 2026 EduSphere | Group 12 | CSP111 ICT Lab</p>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

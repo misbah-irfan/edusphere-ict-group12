@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ and Help | EduSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">EduSphere</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="progress.html">Progress</a>
+            <a href="faq.html" class="active">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>FAQ and Help</h2>
+        <p>Click a question to see its answer. Click it again to hide the answer.</p>
+
+        
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer1')">What is EduSphere?</button>
+                <p class="faq-answer" id="answer1">EduSphere is a study planner for students. You add your subjects, exam dates and difficulty, and it helps you plan your study time and track your progress.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer2')">Do I need to make an account?</button>
+                <p class="faq-answer" id="answer2">No. There is no login. Just open the website and start adding subjects.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer3')">Where is my data saved?</button>
+                <p class="faq-answer" id="answer3">Your subjects are saved in your own browser using localStorage. They stay there when you refresh or close the page. If you clear your browser data, or open the site in a different browser, you will not see them.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer4')">How do I add a subject?</button>
+                <p class="faq-answer" id="answer4">Go to the Add Subject page, fill in the name, exam date, difficulty and weekly study hours, then click Save Subject. If something is missing, a red message tells you what to fix.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer5')">How do I edit or delete a subject?</button>
+                <p class="faq-answer" id="answer5">Go to My Subjects. Every subject card has an Edit button and a Delete button. Delete asks you to confirm first.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer6')">What do the colours mean?</button>
+                <p class="faq-answer" id="answer6">Each subject is colour-coded by difficulty: lime green for Easy, cyan for Medium and cherry pink for Hard.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer7')">How is my weekly schedule made?</button>
+                <p class="faq-answer" id="answer7">Each difficulty gets a weight: Easy 1, Medium 2, Hard 3. Your weekly study hours are shared out using these weights, so harder subjects get more time. Subjects with an exam in the next 14 days get extra priority.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer8')">How do I add topics and mark them done?</button>
+                <p class="faq-answer" id="answer8">Click a subject's name on My Subjects to open its details. Type a topic and click Add Topic. Tick the box next to a topic when you finish it.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer9')">Why can't I see the subjects I added?</button>
+                <p class="faq-answer" id="answer9">Make sure you are using the same browser, and opening the pages the same way each time, for example always through the nav bar links.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleAnswer('answer10')">Does EduSphere work on my phone?</button>
+                <p class="faq-answer" id="answer10">Yes. The pages change their layout to fit small screens.</p>
+            </div>
+        </div>
+
+        <!-- All steps  -->
+        <h3 class="section-title">Quick Start Guide</h3>
+        <ol class="help-steps">
+            <li>Add each subject on the <a href="add-subject.html">Add Subject</a> page.</li>
+            <li>Check your list on the <a href="mysubjects.html">My Subjects</a> page.</li>
+            <li>Click a subject's name to add its topics.</li>
+            <li>Follow your plan on the <a href="schedule.html">Weekly Schedule</a> page.</li>
+            <li>Tick topics as you finish them and watch your <a href="progress.html">Progress</a> grow.</li>
+        </ol>
+
+        <p>Still need help? <a href="contact.html">Contact our team</a>.</p>
+    </main>
+    <footer>
+          <p>&copy; EduSphere|CSP111 ICT Lab</p>
+    </footer>
+    <script src="script.js"></script>
+
+</body>
+</html>
