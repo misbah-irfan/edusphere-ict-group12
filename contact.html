@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact and Team | EduSphere</title>
     <link rel="stylesheet" href="style.css">
@@ -8,24 +9,25 @@
 
 <body>
     <header>
-        <h1 class="logo">EduSphere</h1>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
         <nav>
             <a href="index.html">Home</a>
             <a href="add-subject.html">Add Subject</a>
             <a href="mysubjects.html">My Subjects</a>
-            <a href="schedule.html">Schedule</a>
-            <a href="progress.html">Progress</a>
-            <a href="faq.html">FAQ</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
             <a href="contact.html" class="active">Contact</a>
         </nav>
     </header>
 
-    <main>
-    
+    <main class="container">
         <h2>Meet the Team</h2>
         <p>EduSphere was built by Group 12 for the CSP111 ICT Lab, Fall 2026.</p>
 
-        
         <div class="team-grid">
             <div class="team-card">
                 <div class="avatar avatar-lime"></div>
@@ -61,19 +63,19 @@
         <p>Have a question or an idea? Send us a message!</p>
 
         <form id="formcontact" novalidate>
-            <!--names of members-->
+            <!-- names of members -->
             <div class="groupform">
                 <label for="Yourname">Your Name</label>
                 <input type="text" id="Yourname" placeholder="e.g. Sara Khan">
                 <span class="error" id="ERRORyourname"></span>
             </div>
-            <!--asking for email-->
+            <!-- asking for email -->
             <div class="groupform">
                 <label for="Youremail">Your Email</label>
                 <input type="email" id="Youremail" placeholder="e.g. sara@example.com">
                 <span class="error" id="ERRORemail"></span>
             </div>
-            <!--for entering message-->                                                                         
+            <!-- for entering message -->
             <div class="groupform">
                 <label for="Yourmessage">Message</label>
                 <textarea id="Yourmessage" rows="5" placeholder="Type your message here"></textarea>
@@ -85,10 +87,11 @@
             <p id="messageSent" class="success"></p>
         </form>
     </main>
-    <footer>
-          <p>&copy; EduSphere|CSP111 ICT Lab</p>
-    </footer>
-    <script src="script.js"></script>
 
+    <footer>
+        <p>&copy; 2026 EduSphere | CSP111 ICT Lab – Group 12</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

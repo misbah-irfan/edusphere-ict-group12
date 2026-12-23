@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQ and Help | EduSphere</title>
     <link rel="stylesheet" href="style.css">
@@ -8,23 +9,25 @@
 
 <body>
     <header>
-        <h1 class="logo">EduSphere</h1>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
         <nav>
             <a href="index.html">Home</a>
             <a href="add-subject.html">Add Subject</a>
             <a href="mysubjects.html">My Subjects</a>
-            <a href="schedule.html">Schedule</a>
-            <a href="progress.html">Progress</a>
-            <a href="faq.html" class="active">FAQ</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
 
-    <main>
+    <main class="container">
         <h2>FAQ and Help</h2>
         <p>Click a question to see its answer. Click it again to hide the answer.</p>
 
-        
         <div class="faq-list">
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleAnswer('answer1')">What is EduSphere?</button>
@@ -77,7 +80,7 @@
             </div>
         </div>
 
-        <!-- All steps  -->
+        <!-- All steps -->
         <h3 class="section-title">Quick Start Guide</h3>
         <ol class="help-steps">
             <li>Add each subject on the <a href="add-subject.html">Add Subject</a> page.</li>
@@ -89,10 +92,11 @@
 
         <p>Still need help? <a href="contact.html">Contact our team</a>.</p>
     </main>
-    <footer>
-          <p>&copy; EduSphere|CSP111 ICT Lab</p>
-    </footer>
-    <script src="script.js"></script>
 
+    <footer>
+        <p>&copy; 2026 EduSphere | CSP111 ICT Lab – Group 12</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
