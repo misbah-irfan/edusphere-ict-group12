@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes | EduSphere</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-area">
+      <img src="logo.png" alt="EduSphere Logo">
+      <span class="logo-text">EduSphere</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="add-subject.html">Add Subject</a>
+      <a href="mysubjects.html">My Subjects</a>
+      <a href="schedule.html">Weekly Schedule</a>
+      <a href="countdown.html">Exam Countdown</a>
+      <a href="calender.html">Study Calendar</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <p class="eyebrow">SAVE THINGS YOU WANT TO REMEMBER</p>
+      <h1>My Notes</h1>
+      <p>Use this page for class notes, reminders or anything you want to come back to later.</p>
+    </div>
+
+    <section class="panel">
+      <form id="note-form">
+        <label for="note-subject">Subject</label>
+        <select id="note-subject">
+          <option value="">General</option>
+        </select>
+
+        <label for="note-title">Give your note a title</label>
+        <input id="note-title" type="text" placeholder="e.g. Derivative rules" required maxlength="70">
+
+        <label for="note-content">Write your note</label>
+        <textarea id="note-content" rows="5" placeholder="Type your notes here..." required></textarea>
+
+        <button type="submit" class="btn">Save this note</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>My saved notes</h2>
+      <div id="notes-container" class="notes-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+  </footer>
+</body>
+</html>

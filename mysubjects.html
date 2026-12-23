@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Subjects | EduSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html" class="active">My Subjects</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>My Subjects</h2>
+        <p>All your subjects in one place. Click a name to see its details.</p>
+
+        <p class="legend">
+            <span class="badge badge-easy">Easy</span>
+            <span class="badge badge-medium">Medium</span>
+            <span class="badge badge-hard">Hard</span>
+        </p>
+
+        <a href="add-subject.html" class="btn">+ Add Subject</a>
+
+        <div id="subjectList" class="subject-grid"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSphere | CSP111 ICT Lab – Group 12</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

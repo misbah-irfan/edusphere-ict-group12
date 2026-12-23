@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Timer | EduSphere</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-area">
+      <img src="logo.png" alt="EduSphere Logo">
+      <span class="logo-text">EduSphere</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="add-subject.html">Add Subject</a>
+      <a href="mysubjects.html">My Subjects</a>
+      <a href="schedule.html">Weekly Schedule</a>
+      <a href="countdown.html">Exam Countdown</a>
+      <a href="calender.html">Study Calendar</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <div class="page-heading center">
+      <p class="eyebrow">TIME TO GET SOME WORK DONE</p>
+      <h1>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2.5 1.5M9.5 2h5M12 2v3"></path>
+        </svg>
+        Study Timer
+      </h1>
+      <p>Study for 25 minutes without distractions, then give yourself a 5-minute break.</p>
+    </div>
+
+    <section class="panel timer-panel">
+      <div class="timer-tabs" role="tablist">
+        <button class="tab active" id="study-mode" type="button" role="tab" aria-selected="true">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Study · 25 min
+        </button>
+        <button class="tab" id="break-mode" type="button" role="tab" aria-selected="false">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"></path>
+            <path d="M6 2v3M10 2v3M14 2v3"></path>
+          </svg>
+          Break · 5 min
+        </button>
+      </div>
+
+      <div class="countdown-ring" aria-live="polite">
+        <svg class="countdown-svg" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="countdown-track" cx="110" cy="110" r="96"></circle>
+          <circle id="timer-ring-progress" class="countdown-progress" cx="110" cy="110" r="96"></circle>
+        </svg>
+        <div class="countdown-center">
+          <div id="timer-display" class="timer-display">25:00</div>
+          <div id="timer-mode-label" class="countdown-label">FOCUS SESSION</div>
+        </div>
+      </div>
+
+      <p id="timer-status" class="muted">Whenever you are ready, press start.</p>
+
+      <div class="timer-actions">
+        <button id="timer-start" class="btn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <span>Start</span>
+        </button>
+        <button id="timer-reset" class="btn secondary" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <p class="small muted">Keep this page open while the timer is running.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+  </footer>
+
+  <script>
+    (function () {
+      const STUDY_SECONDS = 25 * 60;
+      const BREAK_SECONDS = 5 * 60;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
+
+      const studyBtn = document.getElementById("study-mode");
+      const breakBtn = document.getElementById("break-mode");
+      const startBtn = document.getElementById("timer-start");
+      const resetBtn = document.getElementById("timer-reset");
+      const displayEl = document.getElementById("timer-display");
+      const statusEl = document.getElementById("timer-status");
+      const labelEl = document.getElementById("timer-mode-label");
+      const ringEl = document.getElementById("timer-ring-progress");
+
+      if (!studyBtn || !breakBtn || !startBtn || !resetBtn || !displayEl || !ringEl) return;
+
+      ringEl.style.strokeDasharray = RING_CIRCUMFERENCE.toFixed(2);
+
+      let mode = "study";
+      let totalSeconds = STUDY_SECONDS;
+      let remaining = STUDY_SECONDS;
+      let intervalId = null;
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function setButtonLabel(btn, text) {
+        const span = btn.querySelector("span");
+        if (span) span.textContent = text;
+      }
+
+      function render() {
+        displayEl.textContent = formatTime(remaining);
+        const progress = remaining / totalSeconds;
+        ringEl.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - progress)).toFixed(2);
+        if (labelEl) {
+          labelEl.textContent = mode === "study" ? "FOCUS SESSION" : "BREAK TIME";
+        }
+      }
+
+      function stopTimer() {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+        setButtonLabel(startBtn, "Start");
+      }
+
+      function switchMode(nextMode) {
+        stopTimer();
+        mode = nextMode;
+        totalSeconds = mode === "study" ? STUDY_SECONDS : BREAK_SECONDS;
+        remaining = totalSeconds;
+
+        studyBtn.classList.toggle("active", mode === "study");
+        breakBtn.classList.toggle("active", mode === "break");
+        studyBtn.setAttribute("aria-selected", String(mode === "study"));
+        breakBtn.setAttribute("aria-selected", String(mode === "break"));
+        ringEl.classList.toggle("is-break", mode === "break");
+
+        statusEl.textContent = mode === "study"
+          ? "Whenever you are ready, press start."
+          : "Take a breather—start your 5-minute break.";
+        render();
+      }
+
+      startBtn.addEventListener("click", function () {
+        if (intervalId) {
+          stopTimer();
+          statusEl.textContent = "Timer paused.";
+          return;
+        }
+
+        setButtonLabel(startBtn, "Pause");
+        statusEl.textContent = mode === "study" ? "Stay focused..." : "Enjoy your break...";
+
+        intervalId = setInterval(function () {
+          if (remaining > 0) {
+            remaining -= 1;
+            render();
+          } else {
+            stopTimer();
+            statusEl.textContent = mode === "study"
+              ? "Session complete! Time for a 5-minute break."
+              : "Break finished! Ready for another study session.";
+          }
+        }, 1000);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        stopTimer();
+        remaining = totalSeconds;
+        statusEl.textContent = "Timer reset.";
+        render();
+      });
+
+      studyBtn.addEventListener("click", function () { switchMode("study"); });
+      breakBtn.addEventListener("click", function () { switchMode("break"); });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
