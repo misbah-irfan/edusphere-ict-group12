@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracker | EduSphere</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-area">
+      <img src="logo.png" alt="EduSphere Logo">
+      <span class="logo-text">EduSphere</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="add-subject.html">Add Subject</a>
+      <a href="mysubjects.html">My Subjects</a>
+      <a href="schedule.html">Weekly Schedule</a>
+      <a href="countdown.html">Exam Countdown</a>
+      <a href="calender.html">Study Calendar</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <p class="eyebrow">A QUICK LOOK AT YOUR WORK</p>
+      <h1>Progress Tracker</h1>
+      <p>Every time you tick off a topic in your checklist, the numbers here update on their own.</p>
+    </div>
+
+    <section class="panel overall-panel">
+      <div>
+        <h2>Your overall progress</h2>
+        <p id="overall-count" class="muted">0 of 0 topics completed</p>
+      </div>
+      <div id="overall-percent" class="big-percent">0%</div>
+      <div class="progress-track">
+        <div id="overall-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section id="progress-container" class="subject-list"></section>
+
+    <a class="btn" href="topic-checklist.html">Go to my checklist</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+  </footer>
+</body>
+</html>
