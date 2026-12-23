@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study calender | EduSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html" class="active">Study calender</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Study calender</h2>
+        <p class="subtitle">Click on any date in the calender to view exams or add a study session note for that day.</p>
+
+        <div class="calender-bar">
+            <button type="button" class="btn" onclick="changeMonth(-1)">&larr; Previous</button>
+            <h3 id="monthYear">Month Year</h3>
+            <button type="button" class="btn" onclick="changeMonth(1)">Next &rarr;</button>
+        </div>
+
+        <div class="calender-grid" id="calenderGrid"></div>
+
+        <div id="dayDetailsBox" class="day-details-box" style="display: none;">
+            <h3 id="selectedDateTitle">Selected Date</h3>
+            <div id="selectedDateExams"></div>
+
+            <div class="day-note-form">
+                <input type="text" id="dayNoteInput" placeholder="Add study task for this date (e.g. Revise Chapter 3)">
+                <button type="button" class="btn" onclick="saveDayNote()">Add Task</button>
+            </div>
+
+            <ul id="dayNotesList" class="day-notes-list"></ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

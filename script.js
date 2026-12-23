@@ -1,16 +1,11 @@
 function getSubjects() {
     let text = localStorage.getItem("eduSubjects");
-
-    if (text === null) {
-        return [];
-    }
-
+main
     return JSON.parse(text);
 }
 
 function saveSubjects(subjects) {
-    let text = JSON.stringify(subjects);
-    localStorage.setItem("eduSubjects", text);
+ main
 }
 
 function daysLeft(examDate) {
@@ -18,125 +13,18 @@ function daysLeft(examDate) {
     today.setHours(0, 0, 0, 0);
 
     let exam = new Date(examDate + "T00:00");
-
+ main
     let ms = exam - today;
     let oneDay = 1000 * 60 * 60 * 24;
     return Math.round(ms / oneDay);
 }
 
-let subjectForm = document.getElementById("formsubject");
-let editIndex = -1;
-
-if (subjectForm !== null) {
-    subjectForm.onsubmit = saveSubject;
-
-    let saved = localStorage.getItem("editIndex");
-
-    if (saved !== null) {
-        editIndex = Number(saved);
-        localStorage.removeItem("editIndex");
-
-        let subjects = getSubjects();
-        let s = subjects[editIndex];
-        document.getElementById("Subjectname").value = s.name;
-        document.getElementById("Dateofexam").value = s.examDate;
-        document.getElementById("Levels").value = s.difficulty;
-        document.getElementById("hours").value = s.weeklyHours;
-
-        document.getElementById("Titleofform").textContent = "Edit Subject";
-        document.getElementById("savebtn").textContent = "Update Subject";
-    }
-}
-
-function saveSubject(event) {
-    event.preventDefault();
-
-    let name = document.getElementById("Subjectname").value.trim();
-    let date = document.getElementById("Dateofexam").value;
-    let difficulty = document.getElementById("Levels").value;
-    let hours = document.getElementById("hours").value;
-
-    document.getElementById("ERRORname").textContent = "";
-    document.getElementById("ERRORdate").textContent = "";
-    document.getElementById("ERRORlevels").textContent = "";
-    document.getElementById("ERRORhours").textContent = "";
-    document.getElementById("messageSuccessful").textContent = "";
-
-    let ok = true;
-
-    if (name === "") {
-        document.getElementById("ERRORname").textContent = "Please enter a subject name.";
-        ok = false;
-    }
-
-    if (date === "") {
-        document.getElementById("ERRORdate").textContent = "Please choose an exam date.";
-        ok = false;
-    } else if (daysLeft(date) < 0) {
-        document.getElementById("ERRORdate").textContent = "Exam date cannot be in the past.";
-        ok = false;
-    }
-
-    if (difficulty === "") {
-        document.getElementById("ERRORlevels").textContent = "Please choose a difficulty.";
-        ok = false;
-    }
-
-    if (hours === "" || Number(hours) < 1 || Number(hours) > 40) {
-        document.getElementById("ERRORhours").textContent = "Enter hours between 1 and 40.";
-        ok = false;
-    }
-
-    if (ok === false) {
-        return;
-    }
-
-    let subjects = getSubjects();
-
-    if (editIndex === -1) {
-        let subject = {
-            id: Date.now(),
-            name: name,
-            examDate: date,
-            difficulty: difficulty,
-            weeklyHours: Number(hours),
-            topics: []
-        };
-        subjects.push(subject);
-        saveSubjects(subjects);
-
-        let message = document.getElementById("messageSuccessful");
-        message.textContent = name + " was saved!";
-        message.className = "success";
-        subjectForm.reset();
-    } else {
-        subjects[editIndex].name = name;
-        subjects[editIndex].examDate = date;
-        subjects[editIndex].difficulty = difficulty;
-        subjects[editIndex].weeklyHours = Number(hours);
-        saveSubjects(subjects);
-
-        window.location.href = "mysubjects.html";
-    }
-}
-
-let subjectList = document.getElementById("subjectList");
-
-if (subjectList !== null) {
-    showSubjects();
-}
-
-function showSubjects() {
-    let subjects = getSubjects();
-
-    if (subjects.length === 0) {
-        subjectList.innerHTML = "<p>No subjects yet. <a href='add-subject.html'>Add one here</a>.</p>";
+ main
         return;
     }
 
     let html = "";
-
-    for (let i = 0; i < subjects.length; i++) {
+for (let i = 0; i < subjects.length; i++) {
         let s = subjects[i];
         let level = s.difficulty.toLowerCase();
 
@@ -386,3 +274,222 @@ function sendMessage(event) {
     document.getElementById("messageSent").textContent = "Thank you, " + name + "! Your message has been saved.";
     contactForm.reset();
 }
+
+function renderCountdown() {
+    let grid = document.getElementById("countdownGrid");
+    if (grid === null) {
+        return;
+    }
+
+    let subjects = getSubjects();
+    let html = "";
+
+    for (let i = 0; i < subjects.length; i++) {
+        let s = subjects[i];
+        let left = daysLeft(s.examDate);
+        let level = s.difficulty.toLowerCase();
+        let urgentClass = "";
+        let statusText = left + " Days Left";
+
+        if (left >= 0 && left <= 14) {
+            urgentClass = " card-urgent";
+        }
+
+        if (left === 0) {
+            statusText = "Exam is Today!";
+        } else if (left < 0) {
+            statusText = "Exam Completed";
+        }
+
+        html += "<div class='card" + urgentClass + "'>";
+        html += "<h3>" + s.name + "</h3>";
+        html += "<span class='badge badge-" + level + "'>" + s.difficulty + "</span>";
+        html += "<p>Exam Date: <strong>" + s.examDate + "</strong></p>";
+        html += "<div class='countdown-number'>" + statusText + "</div>";
+        html += "</div>";
+    }
+
+    grid.innerHTML = html;
+}
+
+let currentDate = new Date();
+let selectedDateStr = "";
+
+function getcalenderNotes() {
+    let text = localStorage.getItem("educalenderNotes");
+    if (text === null) {
+        return {};
+    }
+    return JSON.parse(text);
+}
+
+function savecalenderNotes(notes) {
+    localStorage.setItem("educalenderNotes", JSON.stringify(notes));
+}
+
+function rendercalender() {
+    let grid = document.getElementById("calenderGrid");
+    let label = document.getElementById("monthYear");
+    if (grid === null || label === null) {
+        return;
+    }
+
+    let year = currentDate.getFullYear();
+    let month = currentDate.getMonth();
+
+    let months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+    label.textContent = months[month] + " " + year;
+
+    let firstDay = new Date(year, month, 1).getDay();
+    let daysInMonth = new Date(year, month + 1, 0).getDate();
+    let subjects = getSubjects();
+    let notes = getcalenderNotes();
+
+    let html = "";
+    let dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    for (let i = 0; i < dayNames.length; i++) {
+        html += "<div class='cal-day-header'>" + dayNames[i] + "</div>";
+    }
+
+    for (let i = 0; i < firstDay; i++) {
+        html += "<div class='cal-cell cal-empty'></div>";
+    }
+
+    let today = new Date();
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        let m = String(month + 1).padStart(2, "0");
+        let d = String(day).padStart(2, "0");
+        let dateStr = year + "-" + m + "-" + d;
+
+        let examName = "";
+        for (let j = 0; j < subjects.length; j++) {
+            if (subjects[j].examDate === dateStr) {
+                examName = subjects[j].name;
+            }
+        }
+
+        let dayTasks = notes[dateStr] || [];
+
+        let cellClass = "cal-cell";
+        if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+            cellClass += " cal-today";
+        }
+        if (examName !== "") {
+            cellClass += " cal-exam";
+        }
+        if (selectedDateStr === dateStr) {
+            cellClass += " cal-selected";
+        }
+
+        html += "<div class='" + cellClass + "' onclick=\"selectcalenderDate('" + dateStr + "')\">";
+        html += "<strong>" + day + "</strong>";
+
+        if (examName !== "") {
+            html += "<span class='cal-exam-tag'>Exam: " + examName + "</span>";
+        }
+
+        if (dayTasks.length > 0) {
+            html += "<span class='cal-note-tag'>" + dayTasks.length + " Study Task(s)</span>";
+        }
+
+        html += "</div>";
+    }
+
+    grid.innerHTML = html;
+}
+
+function selectcalenderDate(dateStr) {
+    selectedDateStr = dateStr;
+    rendercalender();
+
+    let box = document.getElementById("dayDetailsBox");
+    let title = document.getElementById("selectedDateTitle");
+    let examsDiv = document.getElementById("selectedDateExams");
+    let notesList = document.getElementById("dayNotesList");
+
+    box.style.display = "block";
+    title.textContent = "Schedule & Tasks for " + dateStr;
+
+    let subjects = getSubjects();
+    let examHtml = "";
+    for (let i = 0; i < subjects.length; i++) {
+        if (subjects[i].examDate === dateStr) {
+            examHtml += "<p><span class='badge badge-hard'>Exam</span> <strong>" + subjects[i].name + "</strong> (" + subjects[i].difficulty + ")</p>";
+        }
+    }
+    if (examHtml === "") {
+        examHtml = "<p>No exams scheduled on this date.</p>";
+    }
+    examsDiv.innerHTML = examHtml;
+
+    let notes = getcalenderNotes();
+    let dayTasks = notes[dateStr] || [];
+    let listHtml = "";
+
+    for (let i = 0; i < dayTasks.length; i++) {
+        listHtml += "<li>";
+        listHtml += "<span>" + dayTasks[i] + "</span>";
+        listHtml += "<button type='button' class='btn-remove' onclick='deleteDayNote(" + i + ")'>Delete</button>";
+        listHtml += "</li>";
+    }
+    notesList.innerHTML = listHtml;
+}
+
+function saveDayNote() {
+    if (selectedDateStr === "") {
+        return;
+    }
+
+    let input = document.getElementById("dayNoteInput");
+    let text = input.value.trim();
+    if (text === "") {
+        return;
+    }
+
+    let notes = getcalenderNotes();
+    if (!notes[selectedDateStr]) {
+        notes[selectedDateStr] = [];
+    }
+    notes[selectedDateStr].push(text);
+    savecalenderNotes(notes);
+
+    input.value = "";
+    selectcalenderDate(selectedDateStr);
+}
+
+function deleteDayNote(index) {
+    if (selectedDateStr === "") {
+        return;
+    }
+
+    let notes = getcalenderNotes();
+    if (notes[selectedDateStr]) {
+        notes[selectedDateStr].splice(index, 1);
+        if (notes[selectedDateStr].length === 0) {
+            delete notes[selectedDateStr];
+        }
+        savecalenderNotes(notes);
+        selectcalenderDate(selectedDateStr);
+    }
+}
+
+function changeMonth(step) {
+    currentDate.setMonth(currentDate.getMonth() + step);
+    rendercalender();
+}
+
+window.onload = function () {
+    if (typeof showSubjects === "function" && document.getElementById("subjectList")) {
+        showSubjects();
+    }
+    if (typeof generateSchedule === "function") {
+        generateSchedule();
+    }
+    renderCountdown();
+    rendercalender();
+}; main
