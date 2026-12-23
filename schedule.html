@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Schedule | EduSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html" class="active">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study calender</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Study Schedule Generator</h2>
+        <p class="subtitle">Enter how many days you want to plan (e.g. 7 days or 13 days) and your daily study hours. EduSphere distributes hours by difficulty and exam urgency.</p>
+
+        <div class="controls-box">
+            <div class="input-group">
+                <label for="planDays"><strong>Number of Days:</strong></label>
+                <input type="number" id="planDays" value="7" min="1" max="60">
+            </div>
+
+            <div class="input-group">
+                <label for="dailyHours"><strong>Study Hours / Day:</strong></label>
+                <input type="number" id="dailyHours" value="3" min="1" max="16">
+            </div>
+
+            <button type="button" class="btn" onclick="generateSchedule()">Generate Schedule</button>
+            <button type="button" class="btn btn-light" onclick="loadDemoSubjects()">Load Sample Subjects</button>
+        </div>
+
+        <h3 class="section-heading">Subject-Wise Hour Allocation</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Difficulty</th>
+                    <th>Exam Date</th>
+                    <th>Days Left</th>
+                    <th>Priority Weight</th>
+                    <th id="hoursColHeader">Total Allocated Hours (7 Days)</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+        </table>
+
+        <h3 class="section-heading">Day-by-Day Study Timetable</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Date</th>
+                    <th>Subjects & Study Duration</th>
+                </tr>
+            </thead>
+            <tbody id="dailyPlanBody"></tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
