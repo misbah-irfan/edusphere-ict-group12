@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact and Team | EduSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Meet the Team</h2>
+        <p>EduSphere was built by Group 12 for the CSP111 ICT Lab, Fall 2026.</p>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="avatar avatar-lime"></div>
+                <h3>Misbah Irfan</h3>
+                <p class="team-role">Group Leader | ID 41753</p>
+                <p>Pages: Home, Weekly Schedule, Exam Countdown, Study Calendar</p>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar avatar-cyan"></div>
+                <h3>Alveera Benezir Yasin</h3>
+                <p class="team-role">Member | ID 41878</p>
+                <p>Pages: About, How It Works, Study Tips, Resources</p>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar avatar-cherry"></div>
+                <h3>Zohaib Ahmar</h3>
+                <p class="team-role">Member | ID 41876</p>
+                <p>Pages: Topic Checklist, Progress Tracker, Study Timer, Notes</p>
+            </div>
+
+            <div class="team-card">
+                <div class="avatar avatar-lime"></div>
+                <h3>Anoushay Owais</h3>
+                <p class="team-role">Member | ID 42440</p>
+                <p>Pages: Add Subject, My Subjects, Subject Details, FAQ and Help, Contact and Team</p>
+            </div>
+        </div>
+
+        <!-- contact form -->
+        <h2>Contact Us</h2>
+        <p>Have a question or an idea? Send us a message!</p>
+
+        <form id="formcontact" novalidate>
+            <!-- names of members -->
+            <div class="groupform">
+                <label for="Yourname">Your Name</label>
+                <input type="text" id="Yourname" placeholder="e.g. Sara Khan">
+                <span class="error" id="ERRORyourname"></span>
+            </div>
+            <!-- asking for email -->
+            <div class="groupform">
+                <label for="Youremail">Your Email</label>
+                <input type="email" id="Youremail" placeholder="e.g. sara@example.com">
+                <span class="error" id="ERRORemail"></span>
+            </div>
+            <!-- for entering message -->
+            <div class="groupform">
+                <label for="Yourmessage">Message</label>
+                <textarea id="Yourmessage" rows="5" placeholder="Type your message here"></textarea>
+                <span class="error" id="ERRORmessage"></span>
+            </div>
+
+            <button type="submit" class="submitbtn" id="sendbtn">Send Message</button>
+
+            <p id="messageSent" class="success"></p>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSphere | CSP111 ICT Lab – Group 12</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
