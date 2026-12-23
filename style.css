@@ -1,602 +1,545 @@
-
-/* =========================================================
-   style.css for all pages
-   ========================================================= */
-
-/* Google Fonts */
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600&display=swap");
+* {
+  box-sizing: border-box;
+}
 
 :root {
-    /* Shared website colour palette */
-
-    --teal-dark: #1a4446;
-    --teal-deep: #123234;
-    --cherry: #b5185f;
-    --yellow: #feffe0;
-    --lime: #d0e86e;
-    --cyan: #35c1c2;
+  --navy: #162447;
+  --blue: #1f4068;
+  --accent: #3157c8;
+  --light: #f4f6fc;
+  --text: #20283a;
+  --muted: #687386;
+  --border: #e2e7f0;
+  --white: #ffffff;
 }
-
-/* Keep the same for all pages (header, nav, footer) */
-
-* {
-    box-sizing: border-box;
-}
-
-/* Body styling */
 
 body {
-    margin: 0;
-    font-family: "Poppins", Arial, sans-serif;
-    background-color: var(--teal-dark);
-    color: var(--yellow);
-    line-height: 1.6;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
 }
 
-/* Headings */
-
-h1, h2, h3 {
-    font-family: "Anton", Impact, sans-serif;
-    font-weight: normal;
-    letter-spacing: 1px;
-}
-
-h2 {
-    font-size: 44px;
-    color: var(--lime);
-    text-transform: uppercase;
-    margin-bottom: 5px;
-}
-
-/* Links */
-
-a {
-    color: var(--cyan);
-}
-
-/* Header */
-
+/* Shared EduSphere Header & Navigation */
 header {
-    background-color: var(--teal-deep);
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+  background: var(--navy);
+  color: var(--white);
+  padding: 14px max(5%, calc((100% - 1100px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-/* Logo */
-
-.logo {
-    margin: 0;
-    font-size: 34px;
-    color: var(--lime);
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
 }
 
-/* Navigation links */
+.logo-area img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
 
 nav a {
-    color: var(--yellow);
-    text-decoration: none;
-    padding: 6px 14px;
-    margin-left: 6px;
-    border-radius: 20px;
-    transition: background-color 0.3s, color 0.3s;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Navigation hover */
-
-nav a:hover {
-    background-color: var(--cyan);
-    color: var(--teal-deep);
-}
-
-/* Active navigation link */
-
+nav a:hover,
 nav a.active {
-    background-color: var(--lime);
-    color: var(--teal-deep);
-    font-weight: 600;
+  color: #9ec5ff;
 }
 
-/* Main content */
-
-main {
-    max-width: 960px;
-    margin: 30px auto;
-    padding: 0 20px;
+/* Layout Containers */
+.container {
+  width: min(100% - 32px, 1000px);
+  margin: 42px auto 60px;
 }
 
-/* Footer */
-
-footer {
-    background-color: var(--cherry);
-    color: var(--yellow);
-    text-align: center;
-    padding: 18px;
-    margin-top: 50px;
+.narrow {
+  max-width: 650px;
 }
-
-/* =================================
-   STUDYWISE - PAGE SPECIFIC STYLING
-   ================================= */
-
-/* Welcome section */
 
 .hero {
-    background-color: var(--teal-deep);
-    text-align: center;
-    padding: 60px 20px;
-    border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: var(--white);
+  border-radius: 20px;
+  padding: 56px;
+  margin-bottom: 28px;
 }
 
 .hero h1 {
-    font-size: 36px;
-    color: var(--lime);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.12;
+  margin: 8px 0 14px;
 }
 
 .hero p {
-    font-size: 18px;
-    color: var(--yellow);
+  max-width: 620px;
 }
 
-/* Buttons */
-
-button {
-    background-color: var(--cherry);
-    color: var(--yellow);
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.3s;
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 8px;
 }
 
-button:hover {
-    background-color: var(--cyan);
-    color: var(--teal-deep);
+.hero .eyebrow {
+  color: #c4d0ff;
 }
 
-/* Feature section */
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 30px 0;
+.page-heading {
+  margin-bottom: 28px;
 }
 
-/* Individual cards */
-
-.card {
-    background-color: var(--yellow);
-    color: var(--teal-deep);
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s;
+.page-heading h1 {
+  font-size: 36px;
+  margin: 0 0 6px;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.card:hover {
-    transform: translateY(-5px);
+.page-heading.center h1 {
+  justify-content: center;
 }
 
-.card h2 {
-    color: var(--teal-deep);
-    font-size: 24px;
+.page-heading p:last-child {
+  color: var(--muted);
+  margin-top: 0;
 }
 
-/* Page headings */
-
-.page-title {
-    text-align: center;
-    color: var(--lime);
-    margin-top: 30px;
+.center {
+  text-align: center;
 }
 
-/* Study form */
-
-.study-form {
-    background-color: var(--yellow);
-    color: var(--teal-deep);
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 30px;
-    border-radius: 12px;
+/* Cards & Panels */
+.grid {
+  display: grid;
+  gap: 16px;
 }
 
-.study-form label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
+.four {
+  grid-template-columns: repeat(4, 1fr);
 }
 
-.study-form input,
-.study-form select,
-.study-form textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    font-size: 16px;
+.feature-card,
+.panel,
+.note-card,
+.subject-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
 }
 
-.study-form input:focus,
-.study-form select:focus,
-.study-form textarea:focus {
-    outline: 2px solid var(--cyan);
-    border-color: var(--cyan);
+.feature-card {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.study-form button {
-    width: 100%;
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(22, 36, 71, 0.12);
 }
 
-/* Responsive design */
-
-@media (max-width: 768px) {
-
-    .features {
-        grid-template-columns: 1fr;
-        padding: 15px 0;
-    }
-
-    .hero h1 {
-        font-size: 26px;
-    }
-
+.feature-card span {
+  font-size: 25px;
+  color: var(--blue);
 }
 
-/* ==========================================
-   STUDYWISE - SHARED DESIGN IMPROVEMENTS
-   ========================================== */
-
-/* Consistent text and image styling */
-
-p {
-    margin-top: 10px;
+.feature-card h2 {
+  font-size: 17px;
+  margin: 8px 0 4px;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
+.feature-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
 }
 
-/* Consistent section spacing */
-
-section {
-    margin-bottom: 30px;
+.panel {
+  margin-bottom: 18px;
 }
 
-/* Consistent card styling */
-
-.card,
-.study-form {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.panel h2,
+section h2 {
+  color: var(--navy);
+  margin-top: 0;
+  font-size: 20px;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+/* Forms & Buttons */
+.form-row {
+  display: flex;
+  gap: 10px;
 }
-
-/* Consistent buttons */
-
-button {
-    font-family: "Poppins", Arial, sans-serif;
-    font-weight: 600;
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
-}
-
-button:hover {
-    transform: translateY(-2px);
-}
-
-/* Consistent links */
-
-a {
-    transition: color 0.3s ease,
-                background-color 0.3s ease;
-}
-
-/* Consistent form elements */
 
 input,
 select,
 textarea {
-    font-family: "Poppins", Arial, sans-serif;
-    max-width: 100%;
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d8deea;
+  border-radius: 8px;
+  font: inherit;
+  background: var(--white);
+  color: var(--text);
+  min-width: 0;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    outline: 2px solid var(--cyan);
+textarea {
+  resize: vertical;
 }
 
-/* Consistent tables */
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 12px 0 5px;
+}
 
-table {
+button,
+.button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  background: var(--blue);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button:hover,
+.button:hover,
+.btn:hover {
+  background: var(--navy);
+}
+
+.secondary {
+  background: #e9edfa;
+  color: var(--navy);
+}
+
+.secondary:hover {
+  background: #d8e0f8;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Checklist & Progress */
+.subject-list {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+.subject-card h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.subject-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.topic-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding: 9px 0;
+}
+
+.topic-row input {
+  width: auto;
+}
+
+.topic-row span {
+  flex: 1;
+}
+
+.topic-row.done span {
+  text-decoration: line-through;
+  color: #8a93a3;
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: #b42318;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 11px;
+  background: #e9edf5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0 5px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 20px;
+  transition: width 0.25s;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.overall-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.overall-panel .progress-track {
+  grid-column: 1 / -1;
+}
+
+.overall-panel h2 {
+  margin-bottom: 0;
+}
+
+.big-percent {
+  font-size: 36px;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+/* Study Timer & Modern Countdown Ring */
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.timer-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 34px;
+}
+
+.timer-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  background: #edf0f8;
+  color: #47536a;
+}
+
+.tab:hover {
+  background: #dfe5f5;
+}
+
+.tab.active {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.countdown-ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  margin: 6px 0;
+}
+
+.countdown-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.countdown-track {
+  fill: none;
+  stroke: #e2e7f0;
+  stroke-width: 10;
+}
+
+.countdown-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
+}
+
+.countdown-progress.is-break {
+  stroke: #0e9f6e;
+}
+
+.countdown-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.timer-display {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Notes */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.note-card h3 {
+  margin: 0 0 5px;
+  color: var(--navy);
+}
+
+.note-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-card .small {
+  color: var(--muted);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  background: var(--white);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    margin-top: 26px;
+  }
+
+  .hero {
+    padding: 32px 24px;
+  }
+
+  .four,
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-row button {
     width: 100%;
-    border-collapse: collapse;
-    overflow-wrap: break-word;
-}
+  }
 
-th,
-td {
-    padding: 12px;
-    border: 1px solid var(--cyan);
-}
+  nav {
+    gap: 8px 12px;
+  }
 
-/* Consistent content containers */
+  nav a {
+    font-size: 12px;
+  }
 
-.container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-/* Tablet responsive design */
-
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        text-align: center;
-        gap: 15px;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    nav a {
-        margin-left: 0;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        padding: 15px;
-    }
-
-    h2 {
-        font-size: 32px;
-    }
-
-}
-
-/* Mobile responsive design */
-
-@media (max-width: 480px) {
-
-    header {
-        padding: 15px;
-    }
-
-    .logo {
-        font-size: 28px;
-    }
-
-    .hero {
-        padding: 35px 15px;
-    }
-
-    .hero h1 {
-        font-size: 26px;
-    }
-
-    .features {
-        padding: 10px 0;
-        gap: 15px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    .study-form {
-        margin: 20px 10px;
-        padding: 20px;
-    }
-
-    button {
-        max-width: 100%;
-    }
-
-}
-
-/* ==========================================
-   REUSABLE COMPONENTS FOR ALL STUDYWISE PAGES
-   ========================================== */
-
-/* Content sections */
-
-.content-section {
-    background-color: var(--teal-deep);
-    padding: 25px;
-    margin: 25px 0;
-    border-radius: 12px;
-}
-
-/* Information boxes */
-
-.info-box {
-    background-color: var(--yellow);
-    color: var(--teal-deep);
-    padding: 20px;
-    margin: 15px 0;
-    border-left: 5px solid var(--cyan);
-    border-radius: 8px;
-}
-
-/* Lists */
-
-ul, ol {
-    padding-left: 25px;
-}
-
-li {
-    margin-bottom: 8px;
-}
-
-/* FAQ sections */
-
-.faq-item {
-    background-color: var(--yellow);
-    color: var(--teal-deep);
-    padding: 18px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
-}
-
-.faq-item:hover {
-    transform: translateY(-3px);
-}
-
-/* Resource links */
-
-.resource-link {
-    display: inline-block;
-    color: var(--teal-deep);
-    background-color: var(--cyan);
-    padding: 10px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-}
-
-.resource-link:hover {
-    background-color: var(--lime);
-}
-
-/* General page content */
-
-.page-content {
-    max-width: 960px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-/* Consistent images */
-
-.content-image {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    border-radius: 12px;
-}
-
-/* Reduced motion accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-/* ==========================================
-   ALVEERA - About, How It Works, Tips, Resources
-   ========================================== */
-
-.hidden {
-    display: none;
-}
-
-.hint {
-    font-size: 14px;
-    opacity: 0.8;
-}
-
-/* Numbered steps (How It Works) */
-.steps li {
-    background-color: var(--yellow);
-    color: var(--teal-deep);
-    padding: 14px 18px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    list-style-position: inside;
-}
-
-/* FAQ accordion */
-.faq-question {
-    width: 100%;
-    text-align: left;
-    background-color: transparent;
-    color: var(--teal-deep);
-    font-size: 16px;
-    padding: 0;
-}
-
-.faq-question:hover {
-    background-color: transparent;
-    color: var(--cherry);
-    transform: none;
-}
-
-.faq-question::after {
-    content: "+";
-    float: right;
-    font-size: 22px;
-}
-
-.faq-question[aria-expanded="true"]::after {
-    content: "\2212";
-}
-
-.faq-answer {
-    margin: 12px 0 0;
-}
-
-/* Study tips filter buttons */
-.tip-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.filter-btn.active {
-    background-color: var(--lime);
-    color: var(--teal-deep);
-}
-
-/* Row of links at the bottom of Alveera's pages */
-.page-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-}
-
-/* Shared responsive improvements */
-nav a {
-    display: inline-block;
-}
-
-@media (max-width: 480px) {
-    .page-links {
-        flex-direction: column;
-    }
-
-    .resource-link {
-        text-align: center;
-    }
-
-    h2 {
-        font-size: 26px;
-    }
+  .page-heading h1 {
+    font-size: 30px;
+  }
 }

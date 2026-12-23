@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic Checklist | EduSphere</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-area">
+      <img src="logo.png" alt="EduSphere Logo">
+      <span class="logo-text">EduSphere</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="add-subject.html">Add Subject</a>
+      <a href="mysubjects.html">My Subjects</a>
+      <a href="schedule.html">Weekly Schedule</a>
+      <a href="countdown.html">Exam Countdown</a>
+      <a href="calender.html">Study Calendar</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <p class="eyebrow">KEEP THINGS IN ORDER</p>
+      <h1>Topic Checklist</h1>
+      <p>Add the subjects you are studying, then list the topics under each one. Tick them off whenever you finish.</p>
+    </div>
+
+    <section class="panel">
+      <h2>Add a subject</h2>
+      <form id="subject-form" class="form-row">
+        <input id="subject-name" type="text" placeholder="e.g. Calculus" required maxlength="40">
+        <button type="submit" class="btn">Add Subject</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Add a topic</h2>
+      <form id="topic-form" class="form-row">
+        <select id="topic-subject" required>
+          <option value="">Select a subject</option>
+        </select>
+        <input id="topic-name" type="text" placeholder="e.g. Limits" required maxlength="80">
+        <button type="submit" class="btn">Add Topic</button>
+      </form>
+      <p class="small muted">Add as many subjects and topics as you like. You can come back and update the list whenever you need.</p>
+    </section>
+
+    <section id="checklist-container" class="subject-list"></section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+  </footer>
+</body>
+</html>
