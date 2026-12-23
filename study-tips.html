@@ -3,51 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Tips - StudyWise</title>
+    <title>Study Tips | EduSphere</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <h1 class="logo">StudyWise</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="subjects.html">Subjects</a>
-        <a href="schedule.html">Schedule</a>
-        <a href="progress.html">Progress</a>
-    </nav>
-</header>
-<main>
-    <h1 class="page-title">Study Tips</h1>
-    <section class="content-section">
-        <h2>Choose a Category</h2>
-        <div class="tip-filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="focus">Focus</button>
-            <button class="filter-btn" data-filter="memory">Memory</button>
-            <button class="filter-btn" data-filter="health">Health</button>
+
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Study Tips</h2>
+        <p class="subtitle">Practical focus, memory, and health habits to pair with your EduSphere study schedule.</p>
+
+        <h3 class="section-heading">Choose a Category</h3>
+        <div class="hero-buttons tip-filters" style="margin-bottom: 20px;">
+            <button type="button" class="btn filter-btn active" data-filter="all">All</button>
+            <button type="button" class="btn btn-light filter-btn" data-filter="focus">Focus</button>
+            <button type="button" class="btn btn-light filter-btn" data-filter="memory">Memory</button>
+            <button type="button" class="btn btn-light filter-btn" data-filter="health">Health</button>
         </div>
 
-        <div class="features">
-            <div class="card tip-card" data-category="focus"><h2>Pomodoro</h2><p>Study 25 minutes, then rest 5 minutes.</p></div>
-            <div class="card tip-card" data-category="focus"><h2>No Phone</h2><p>Keep your phone in another room while studying.</p></div>
-            <div class="card tip-card" data-category="memory"><h2>Active Recall</h2><p>Close the book and test yourself instead of re-reading.</p></div>
-            <div class="card tip-card" data-category="memory"><h2>Spaced Revision</h2><p>Revise after 1 day, 3 days and 1 week.</p></div>
-            <div class="card tip-card" data-category="health"><h2>Sleep</h2><p>7 to 8 hours of sleep helps your brain save what you learned.</p></div>
-            <div class="card tip-card" data-category="health"><h2>Water &amp; Breaks</h2><p>Drink water and stretch between sessions.</p></div>
-        </div>
-    </section>
+        <div class="card-grid">
+            <div class="card tip-card" data-category="focus">
+                <h3>Pomodoro</h3>
+                <p>Study 25 minutes, then rest 5 minutes to keep concentration sharp.</p>
+            </div>
 
-    <!-- Links to Alveera's other pages -->
-    <div class="page-links">
-        <a class="resource-link" href="about.html">About</a>
-        <a class="resource-link" href="how-it-works.html">How It Works</a>
-        <a class="resource-link" href="study-tips.html">Study Tips</a>
-        <a class="resource-link" href="resources.html">Resources</a>
-    </div>
-</main>
-<footer>
-    <p>StudyWise | ICT Project 2026</p>
-</footer>
+            <div class="card tip-card" data-category="focus">
+                <h3>No Phone</h3>
+                <p>Keep your phone in another room or on silent while studying.</p>
+            </div>
+
+            <div class="card tip-card" data-category="memory">
+                <h3>Active Recall</h3>
+                <p>Close the book and test yourself instead of passively re-reading.</p>
+            </div>
+
+            <div class="card tip-card" data-category="memory">
+                <h3>Spaced Revision</h3>
+                <p>Revise after 1 day, 3 days, and 1 week for stronger long-term memory.</p>
+            </div>
+
+            <div class="card tip-card" data-category="health">
+                <h3>Sleep</h3>
+                <p>7 to 8 hours of sleep helps your brain save what you learned.</p>
+            </div>
+
+            <div class="card tip-card" data-category="health">
+                <h3>Water &amp; Breaks</h3>
+                <p>Drink water and stretch briefly between study sessions.</p>
+            </div>
+        </div>
+
+        <h3 class="section-heading">More Project Pages</h3>
+        <div class="hero-buttons">
+            <a href="about.html" class="btn btn-light">About</a>
+            <a href="how-it-works.html" class="btn btn-light">How It Works</a>
+            <a href="study-tips.html" class="btn">Study Tips</a>
+            <a href="resources.html" class="btn btn-light">Resources</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+    </footer>
+
+    
+    <script src="script.js"></script>
 <script src="alveera.js"></script>
+
 </body>
 </html>

@@ -1,32 +1,36 @@
-// Alveera's JavaScript: FAQ accordion + study tips filter
+document.addEventListener("DOMContentLoaded", function () {
+    const questions = document.querySelectorAll(".faq-question");
 
-// ----- FAQ accordion (how-it-works.html) -----
-var questions = document.querySelectorAll(".faq-question");
+    questions.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const answer = btn.nextElementSibling;
+            if (!answer) return;
 
-questions.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        var answer = btn.nextElementSibling;
-        var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-        answer.classList.toggle("hidden", isOpen);
-        btn.setAttribute("aria-expanded", String(!isOpen));
+            const isOpen = btn.getAttribute("aria-expanded") === "true";
+            answer.style.display = isOpen ? "none" : "block";
+            btn.setAttribute("aria-expanded", String(!isOpen));
+        });
     });
-});
 
-// ----- Tips filter (study-tips.html) -----
-var filterButtons = document.querySelectorAll(".filter-btn");
-var tipCards = document.querySelectorAll(".tip-card");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const tipCards = document.querySelectorAll(".tip-card");
 
-filterButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        var filter = btn.dataset.filter;
+    filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const filter = btn.dataset.filter;
 
-        filterButtons.forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
+            filterButtons.forEach(function (b) {
+                b.classList.remove("active");
+                b.classList.add("btn-light");
+            });
 
-        tipCards.forEach(function (card) {
-            var show = filter === "all" || card.dataset.category === filter;
-            card.classList.toggle("hidden", !show);
+            btn.classList.add("active");
+            btn.classList.remove("btn-light");
+
+            tipCards.forEach(function (card) {
+                const show = filter === "all" || card.dataset.category === filter;
+                card.style.display = show ? "block" : "none";
+            });
         });
     });
 });

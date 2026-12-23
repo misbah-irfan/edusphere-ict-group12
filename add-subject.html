@@ -3,38 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Subject - StudyWise</title>
-
-    <!-- Connect with the shared CSS file -->
+    <title>Add Subject | EduSphere</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <h1 class="page-title">Add Subject</h1>
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html" class="active">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
 
-    <!-- Subject input form -->
-    <form class="study-form">
+    <main>
+        <h2>Add Subject</h2>
+        <p class="subtitle">Add your courses, exam dates, difficulty levels, and weekly study hours to sync across your schedule, countdown, and calendar.</p>
 
-        <label>Subject Name</label>
-        <input type="text" placeholder="Enter subject name">
+        <div class="card">
+            <form id="addSubjectForm" class="study-form">
+                <label for="subjectName">Subject Name</label>
+                <input type="text" id="subjectName" placeholder="Enter subject name" required>
 
-        <label>Exam Date</label>
-        <input type="date">
+                <label for="examDate">Exam Date</label>
+                <input type="date" id="examDate" required>
 
-        <label>Difficulty Level</label>
-        <select>
-            <option>Easy</option>
-            <option>Medium</option>
-            <option>Hard</option>
-        </select>
+                <label for="difficulty">Difficulty Level</label>
+                <select id="difficulty" required>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
 
-        <label>Weekly Study Hours</label>
-        <input type="number" min="1" placeholder="Enter hours">
+                <label for="weeklyHours">Weekly Study Hours</label>
+                <input type="number" id="weeklyHours" min="1" placeholder="Enter hours" required>
 
-        <button type="button">Add Subject</button>
+                <button type="submit" class="btn">Add Subject</button>
+            </form>
+            <p id="formMessage" style="margin-top: 12px; font-weight: bold;"></p>
+        </div>
+    </main>
 
-    </form>
+    <footer>
+        <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById("addSubjectForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("subjectName").value.trim();
+            const examDate = document.getElementById("examDate").value;
+            const difficulty = document.getElementById("difficulty").value;
+            const weeklyHours = Number(document.getElementById("weeklyHours").value);
+
+            const subjects = JSON.parse(localStorage.getItem("eduSubjects")) || [];
+            subjects.push({
+                name: name,
+                examDate: examDate,
+                difficulty: difficulty,
+                weeklyHours: weeklyHours
+            });
+
+            localStorage.setItem("eduSubjects", JSON.stringify(subjects));
+
+            document.getElementById("formMessage").textContent = `"${name}" added successfully!`;
+            this.reset();
+        });
+    </script>
 
 </body>
 </html>

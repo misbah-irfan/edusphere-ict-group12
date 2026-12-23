@@ -3,60 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How It Works - StudyWise</title>
+    <title>How It Works | EduSphere</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <h1 class="logo">StudyWise</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="subjects.html">Subjects</a>
-        <a href="schedule.html">Schedule</a>
-        <a href="progress.html">Progress</a>
-    </nav>
-</header>
-<main>
-    <h1 class="page-title">How It Works</h1>
-    <section class="content-section">
-        <h2>4 Simple Steps</h2>
-        <ol class="steps">
-            <li><strong>Add your subjects</strong> with exam date, difficulty and weekly hours.</li>
-            <li><strong>Get your schedule</strong> generated automatically for the week.</li>
-            <li><strong>Study with the timer</strong> and take short breaks.</li>
-            <li><strong>Track progress</strong> by ticking off completed topics.</li>
-        </ol>
-    </section>
 
-    <section class="content-section">
-        <h2>Questions</h2>
-        <p class="hint">Click a question to see the answer.</p>
+    <header>
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="EduSphere Logo">
+            <span class="logo-text">EduSphere</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="add-subject.html">Add Subject</a>
+            <a href="mysubjects.html">My Subjects</a>
+            <a href="schedule.html">Weekly Schedule</a>
+            <a href="countdown.html">Exam Countdown</a>
+            <a href="calender.html">Study Calendar</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
 
-        <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">Is StudyWise free to use?</button>
-            <p class="faq-answer hidden">Yes, it is completely free.</p>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">Where is my data saved?</button>
-            <p class="faq-answer hidden">In your own browser (localStorage), so it stays on your device.</p>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">What do the difficulty levels mean?</button>
-            <p class="faq-answer hidden">Easy, Medium and Hard decide how much study time a subject gets in your schedule.</p>
-        </div>
-    </section>
+    <main>
+        <h2>How It Works</h2>
+        <p class="subtitle">Four simple steps to organize your subjects, and quick answers about how EduSphere works.</p>
 
-    <!-- Links to Alveera's other pages -->
-    <div class="page-links">
-        <a class="resource-link" href="about.html">About</a>
-        <a class="resource-link" href="how-it-works.html">How It Works</a>
-        <a class="resource-link" href="study-tips.html">Study Tips</a>
-        <a class="resource-link" href="resources.html">Resources</a>
-    </div>
-</main>
-<footer>
-    <p>StudyWise | ICT Project 2026</p>
-</footer>
+        <div class="card">
+            <h3>4 Simple Steps</h3>
+            <ol style="padding-left: 20px; line-height: 1.8;">
+                <li><strong>Add your subjects</strong> with exam date, difficulty, and weekly hours.</li>
+                <li><strong>Get your schedule</strong> generated automatically for the week and custom days.</li>
+                <li><strong>Track exam countdowns</strong> so high-priority subjects stay in focus.</li>
+                <li><strong>Plan study notes</strong> and exams on the interactive calendar.</li>
+            </ol>
+        </div>
+
+        <h3 class="section-heading">Questions</h3>
+        <p class="subtitle">Click a question to see the answer.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <button type="button" class="btn faq-question" aria-expanded="false" style="width: 100%; text-align: left;">
+                    Is EduSphere free to use?
+                </button>
+                <p class="faq-answer" style="display: none; margin-top: 12px;">Yes, it is completely free.</p>
+            </div>
+
+            <div class="card">
+                <button type="button" class="btn faq-question" aria-expanded="false" style="width: 100%; text-align: left;">
+                    Where is my data saved?
+                </button>
+                <p class="faq-answer" style="display: none; margin-top: 12px;">In your own browser (<code>localStorage</code> under <code>eduSubjects</code>), so it stays on your device.</p>
+            </div>
+
+            <div class="card">
+                <button type="button" class="btn faq-question" aria-expanded="false" style="width: 100%; text-align: left;">
+                    What do the difficulty levels mean?
+                </button>
+                <p class="faq-answer" style="display: none; margin-top: 12px;">Easy, Medium, and Hard decide how much study time a subject gets in your schedule.</p>
+            </div>
+        </div>
+
+        <h3 class="section-heading">More Project Pages</h3>
+        <div class="hero-buttons">
+            <a href="about.html" class="btn btn-light">About</a>
+            <a href="how-it-works.html" class="btn">How It Works</a>
+            <a href="study-tips.html" class="btn btn-light">Study Tips</a>
+            <a href="resources.html" class="btn btn-light">Resources</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSphere Student Management System | Group 12 | CSP111 ICT Lab</p>
+    </footer>
+
+
+    <script src="script.js"></script>
 <script src="alveera.js"></script>
+    
+
 </body>
 </html>
