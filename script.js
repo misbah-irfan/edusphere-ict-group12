@@ -1,13 +1,11 @@
 function getSubjects() {
     let text = localStorage.getItem("eduSubjects");
-    if (text === null) {
-        return [];
-    }
+main
     return JSON.parse(text);
 }
 
 function saveSubjects(subjects) {
-    localStorage.setItem("eduSubjects", JSON.stringify(subjects));
+ main
 }
 
 function daysLeft(examDate) {
@@ -15,155 +13,266 @@ function daysLeft(examDate) {
     today.setHours(0, 0, 0, 0);
 
     let exam = new Date(examDate + "T00:00");
+ main
     let ms = exam - today;
     let oneDay = 1000 * 60 * 60 * 24;
     return Math.round(ms / oneDay);
 }
 
-function loadDemoSubjects() {
-    let demo = [
-        {
-            id: 1,
-            name: "Applied Physics",
-            examDate: "2026-12-24",
-            difficulty: "Hard",
-            weeklyHours: 8,
-            topics: []
-        },
-        {
-            id: 2,
-            name: "C Programming",
-            examDate: "2026-12-30",
-            difficulty: "Medium",
-            weeklyHours: 6,
-            topics: []
-        },
-        {
-            id: 3,
-            name: "ICT Lab",
-            examDate: "2027-01-08",
-            difficulty: "Easy",
-            weeklyHours: 4,
-            topics: []
+ main
+        return;
+    }
+
+    let html = "";
+for (let i = 0; i < subjects.length; i++) {
+        let s = subjects[i];
+        let level = s.difficulty.toLowerCase();
+
+        let days = daysLeft(s.examDate);
+        let daysText = days + " days left";
+        if (days === 0) {
+            daysText = "Exam is today!";
         }
-    ];
-    saveSubjects(demo);
-    generateSchedule();
-    renderCountdown();
-    rendercalender();
+        if (days < 0) {
+            daysText = "Exam finished";
+        }
+
+        html += "<div class='subject-card card-" + level + "'>";
+        html += "<h3><a href='subjectdetails.html' onclick='openSubject(" + i + ")'>" + s.name + "</a></h3>";
+        html += "<span class='badge badge-" + level + "'>" + s.difficulty + "</span>";
+        html += "<p>Exam: " + s.examDate + " (" + daysText + ")<br>";
+        html += s.weeklyHours + " hours a week | " + s.topics.length + " topics</p>";
+        html += "<button class='btn btn-small' onclick='editSubject(" + i + ")'>Edit</button>";
+        html += "<button class='btn btn-small btn-danger' onclick='deleteSubject(" + i + ")'>Delete</button>";
+        html += "</div>";
+    }
+
+    subjectList.innerHTML = html;
 }
 
-/* ==========================================
-   MISBAH'S SECTION
-   ========================================== */
+function editSubject(i) {
+    localStorage.setItem("editIndex", i);
+    window.location.href = "add-subject.html";
+}
 
-function generateSchedule() {
-    let tbody = document.getElementById("scheduleBody");
-    let dailyBody = document.getElementById("dailyPlanBody");
-    if (tbody === null) {
+function openSubject(i) {
+    localStorage.setItem("currentSubject", i);
+}
+
+function deleteSubject(i) {
+    let subjects = getSubjects();
+    let sure = confirm("Delete " + subjects[i].name + "?");
+
+    if (sure === true) {
+        subjects.splice(i, 1);
+        saveSubjects(subjects);
+        showSubjects();
+    }
+}
+
+let subjectInfo = document.getElementById("subjectInfo");
+let detailsIndex = -1;
+
+if (subjectInfo !== null) {
+    let saved = localStorage.getItem("currentSubject");
+    let subjects = getSubjects();
+
+    if (saved === null || Number(saved) >= subjects.length) {
+        subjectInfo.innerHTML = "<p>No subject chosen. Go to <a href='mysubjects.html'>My Subjects</a> and click a subject name.</p>";
+        document.getElementById("topicSection").style.display = "none";
+    } else {
+        detailsIndex = Number(saved);
+        showDetails();
+        document.getElementById("topicForm").onsubmit = addTopic;
+    }
+}
+
+function showDetails() {
+    let subjects = getSubjects();
+    let s = subjects[detailsIndex];
+    let level = s.difficulty.toLowerCase();
+
+    let days = daysLeft(s.examDate);
+    let daysText = days + " days left";
+    if (days === 0) {
+        daysText = "Exam is today!";
+    }
+    if (days < 0) {
+        daysText = "Exam finished";
+    }
+
+    let doneCount = 0;
+    for (let i = 0; i < s.topics.length; i++) {
+        if (s.topics[i].done === true) {
+            doneCount = doneCount + 1;
+        }
+    }
+
+    let html = "";
+    html += "<div class='details-card card-" + level + "'>";
+    html += "<h3>" + s.name + "</h3>";
+    html += "<span class='badge badge-" + level + "'>" + s.difficulty + "</span>";
+    html += "<p class='days-big'>" + daysText + "</p>";
+    html += "<p>Exam date: " + s.examDate + "<br>";
+    html += "Study time: " + s.weeklyHours + " hours a week<br>";
+    html += "Topics done: " + doneCount + " of " + s.topics.length + "</p>";
+    html += "</div>";
+    subjectInfo.innerHTML = html;
+
+    showTopics();
+}
+
+function showTopics() {
+    let subjects = getSubjects();
+    let topics = subjects[detailsIndex].topics;
+    let list = document.getElementById("topicList");
+
+    if (topics.length === 0) {
+        list.innerHTML = "<li>No topics yet. Add your first topic above.</li>";
+        return;
+    }
+
+    let html = "";
+    for (let i = 0; i < topics.length; i++) {
+        let checked = "";
+        let nameClass = "topic-name";
+        if (topics[i].done === true) {
+            checked = "checked";
+            nameClass = "topic-name done";
+        }
+
+        html += "<li>";
+        html += "<input type='checkbox' " + checked + " onclick='toggleTopic(" + i + ")'>";
+        html += "<span class='" + nameClass + "'>" + topics[i].name + "</span>";
+        html += "<button class='btn btn-small' onclick='editTopic(" + i + ")'>Edit</button>";
+        html += "<button class='btn btn-small btn-danger' onclick='deleteTopic(" + i + ")'>Delete</button>";
+        html += "</li>";
+    }
+    list.innerHTML = html;
+}
+
+function addTopic(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("topicName").value.trim();
+    document.getElementById("topicError").textContent = "";
+
+    if (name === "") {
+        document.getElementById("topicError").textContent = "Please type a topic name.";
         return;
     }
 
     let subjects = getSubjects();
-    let daysInput = document.getElementById("planDays");
-    let hoursInput = document.getElementById("dailyHours");
-    let headerCol = document.getElementById("hoursColHeader");
+    subjects[detailsIndex].topics.push({ name: name, done: false });
+    saveSubjects(subjects);
 
-    let numDays = Number(daysInput.value);
-    let hoursPerDay = Number(hoursInput.value);
+    document.getElementById("topicName").value = "";
+    showDetails();
+}
 
-    if (numDays < 1 || isNaN(numDays)) {
-        numDays = 7;
-        daysInput.value = 7;
+function toggleTopic(i) {
+    let subjects = getSubjects();
+    let topic = subjects[detailsIndex].topics[i];
+
+    if (topic.done === true) {
+        topic.done = false;
+    } else {
+        topic.done = true;
     }
 
-    if (hoursPerDay < 1 || isNaN(hoursPerDay)) {
-        hoursPerDay = 3;
-        hoursInput.value = 3;
+    saveSubjects(subjects);
+    showDetails();
+}
+
+function editTopic(i) {
+    let subjects = getSubjects();
+    let topic = subjects[detailsIndex].topics[i];
+
+    let newName = prompt("New name for this topic:", topic.name);
+
+    if (newName !== null && newName.trim() !== "") {
+        topic.name = newName.trim();
+        saveSubjects(subjects);
+        showDetails();
+    }
+}
+
+function deleteTopic(i) {
+    let subjects = getSubjects();
+    let sure = confirm("Delete this topic?");
+
+    if (sure === true) {
+        subjects[detailsIndex].topics.splice(i, 1);
+        saveSubjects(subjects);
+        showDetails();
+    }
+}
+
+function toggleAnswer(answerId) {
+    let answer = document.getElementById(answerId);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+
+let contactForm = document.getElementById("formcontact");
+
+if (contactForm !== null) {
+    contactForm.onsubmit = sendMessage;
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("Yourname").value.trim();
+    let email = document.getElementById("Youremail").value.trim();
+    let message = document.getElementById("Yourmessage").value.trim();
+
+    document.getElementById("ERRORyourname").textContent = "";
+    document.getElementById("ERRORemail").textContent = "";
+    document.getElementById("ERRORmessage").textContent = "";
+    document.getElementById("messageSent").textContent = "";
+
+    let ok = true;
+
+    if (name === "") {
+        document.getElementById("ERRORyourname").textContent = "Please enter your name.";
+        ok = false;
     }
 
-    let totalHours = numDays * hoursPerDay;
-    headerCol.textContent = "Total Allocated Hours (" + numDays + " Days)";
+    let at = email.indexOf("@");
+    let dot = email.lastIndexOf(".");
 
-    if (subjects.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='6'>No subjects found. Click <strong>Load Sample Subjects</strong> above to test, or add subjects from the Add Subject page.</td></tr>";
-        if (dailyBody !== null) {
-            dailyBody.innerHTML = "<tr><td colspan='3'>No timetable available until subjects are added.</td></tr>";
-        }
+    if (email === "") {
+        document.getElementById("ERRORemail").textContent = "Please enter your email.";
+        ok = false;
+    } else if (at < 1 || dot < at + 2 || dot === email.length - 1) {
+        document.getElementById("ERRORemail").textContent = "Please enter a valid email, like sara@example.com.";
+        ok = false;
+    }
+
+    if (message.length < 10) {
+        document.getElementById("ERRORmessage").textContent = "Your message must be at least 10 characters.";
+        ok = false;
+    }
+
+    if (ok === false) {
         return;
     }
 
-    let weights = [];
-    let totalWeight = 0;
-
-    for (let i = 0; i < subjects.length; i++) {
-        let s = subjects[i];
-        let w = 1;
-
-        if (s.difficulty === "Medium") {
-            w = 2;
-        } else if (s.difficulty === "Hard") {
-            w = 3;
-        }
-
-        let left = daysLeft(s.examDate);
-        if (left >= 0 && left <= 14) {
-            w = w + 2;
-        }
-
-        weights.push(w);
-        totalWeight = totalWeight + w;
+    let text = localStorage.getItem("eduMessages");
+    let messages = [];
+    if (text !== null) {
+        messages = JSON.parse(text);
     }
+    messages.push({ name: name, email: email, message: message });
+    localStorage.setItem("eduMessages", JSON.stringify(messages));
 
-    let html = "";
-    for (let i = 0; i < subjects.length; i++) {
-        let s = subjects[i];
-        let left = daysLeft(s.examDate);
-        let level = s.difficulty.toLowerCase();
-        let allocated = ((weights[i] / totalWeight) * totalHours).toFixed(1);
-
-        let leftText = left + " days";
-        if (left === 0) {
-            leftText = "Today";
-        } else if (left < 0) {
-            leftText = "Finished";
-        }
-
-        html += "<tr>";
-        html += "<td><strong>" + s.name + "</strong></td>";
-        html += "<td><span class='badge badge-" + level + "'>" + s.difficulty + "</span></td>";
-        html += "<td>" + s.examDate + "</td>";
-        html += "<td>" + leftText + "</td>";
-        html += "<td>" + weights[i] + "</td>";
-        html += "<td><strong>" + allocated + " hrs</strong></td>";
-        html += "</tr>";
-    }
-    tbody.innerHTML = html;
-
-    if (dailyBody !== null) {
-        let dailyHtml = "";
-        let startDate = new Date();
-
-        for (let d = 1; d <= numDays; d++) {
-            let currentDayDate = new Date(startDate);
-            currentDayDate.setDate(startDate.getDate() + (d - 1));
-            let dateLabel = currentDayDate.toDateString();
-
-            let tasks = [];
-            for (let j = 0; j < subjects.length; j++) {
-                let dailySubHours = ((weights[j] / totalWeight) * hoursPerDay).toFixed(1);
-                tasks.push(subjects[j].name + " (" + dailySubHours + " hrs)");
-            }
-
-            dailyHtml += "<tr>";
-            dailyHtml += "<td><strong>Day " + d + "</strong></td>";
-            dailyHtml += "<td>" + dateLabel + "</td>";
-            dailyHtml += "<td>" + tasks.join("  |  ") + "</td>";
-            dailyHtml += "</tr>";
-        }
-
-        dailyBody.innerHTML = dailyHtml;
-    }
+    document.getElementById("messageSent").textContent = "Thank you, " + name + "! Your message has been saved.";
+    contactForm.reset();
 }
 
 function renderCountdown() {
@@ -173,13 +282,8 @@ function renderCountdown() {
     }
 
     let subjects = getSubjects();
-
-    if (subjects.length === 0) {
-        grid.innerHTML = "<div class='empty-box'><p>No subjects added yet. Add subjects first or load sample subjects on the Weekly Schedule page.</p></div>";
-        return;
-    }
-
     let html = "";
+
     for (let i = 0; i < subjects.length; i++) {
         let s = subjects[i];
         let left = daysLeft(s.examDate);
@@ -380,7 +484,12 @@ function changeMonth(step) {
 }
 
 window.onload = function () {
-    generateSchedule();
+    if (typeof showSubjects === "function" && document.getElementById("subjectList")) {
+        showSubjects();
+    }
+    if (typeof generateSchedule === "function") {
+        generateSchedule();
+    }
     renderCountdown();
     rendercalender();
-};
+}; main
